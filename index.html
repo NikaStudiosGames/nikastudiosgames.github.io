@@ -532,7 +532,7 @@ footer .logo{font-size:1.1rem;color:var(--ink)}footer .logo .mark{width:30px;hei
     /* scroll reveals */
     var io=new IntersectionObserver(function(es){es.forEach(function(e){
       if(!e.isIntersecting)return;var el=e.target;io.unobserve(el);
-      a({targets:el,opacity:[0,1],translateY:[38,0],duration:900,delay:+el.dataset.d||0,easing:'easeOutCubic',complete:function(){el.style.transform='';el.style.opacity=''}});
+      a({targets:el,opacity:[0,1],translateY:[38,0],duration:900,delay:+el.dataset.d||0,easing:'easeOutCubic',complete:function(){el.style.transform='';el.style.opacity='1'}});
       $('.num',el).forEach(count);
     })},{rootMargin:'0px 0px -8% 0px'});
     $('.rv').forEach(function(el){io.observe(el)});

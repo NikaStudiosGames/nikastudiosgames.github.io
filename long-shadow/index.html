@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<head>
+	<meta charset="utf-8">
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+
+	<title>Long Shadow</title>
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="robots" content="noindex">
+
+	<script>
+	// The game's two big files are stored compressed: fetch the .gz and unpack it on the way in.
+	(function () {
+		var plain = window.fetch;
+		window.fetch = function (input, init) {
+			var url = typeof input === 'string' ? input : input.url || String(input);
+			var m = /\.(wasm|data)(\?.*)?$/.exec(url);
+			if (!m) return plain.call(window, input, init);
+			return plain.call(window, url.replace(/\.(wasm|data)/, '.$1.gz')).then(function (r) {
+				if (!r.ok) return r;
+				return new Response(r.body.pipeThrough(new DecompressionStream('gzip')),
+					{ status: 200, headers: { 'Content-Type': m[1] === 'wasm' ? 'application/wasm' : 'application/octet-stream' } });
+			});
+		};
+	})();
+	var buildUrl = 'Build';
+	window.config = {
+		loader: 'unity-2020',
+		debug: false,
+		maxRatio: 16 / 9,
+		minRatio: 9 / 22,
+
+		title: 'Long Shadow',
+
+		thumbnail: 'https://img.poki-cdn.com/cdn-cgi/image/quality=80,width=100,height=100,fit=cover,g=0.5x0.5,f=auto/a398cd4e645b76810031bd97f8697414.png',
+		numScreenshots: 4,
+
+		metadata:{
+			"poki_template_version": 1,
+			"extra_html": {
+				"head": [
+					"<!-- will be copied to the resulting head //-->"
+				],
+				"body": [
+					"<!-- will be copied to the resulting body //-->",
+					"<!-- will also be copied to the resulting body //-->"
+				]
+			},
+			"background_color": "#1F1233",
+			"background_filename": "",
+			"code_filename": "f1ad20302ca96cd0a0a0b5897a06bcf5.wasm",
+			"company_name": "Nika Studios",
+			"data_filename": "0c91e1a947df2bd03a0db731995c600f.data",
+			"decompression_fallback": "",
+			"development_player": "false",
+			"framework_filename": "229b9a194ceed9b605195de39f69008e.framework.js",
+			"height": "720",
+			"loader_filename": "3e5eb3e381ee0b527e68614255f013a7.loader.js",
+			"memory_filename": "",
+			"product_name": "Long Shadow",
+			"product_version": "1.1.0",
+			"splash_screen_style": "Dark",
+			"symbols_filename": "",
+			"unity_version": "6000.3.27f2",
+			"use_data_caching": "true",
+			"use_threads": "false",
+			"use_wasm": "true",
+			"use_webgl_1_0": "false",
+			"use_webgl_2_0": "true",
+			"width": "1280"
+		}
+	};
+	</script>
+</head>
+<body>
+	<script src="https://game-cdn.poki.com/loaders/v3/master-loader.js"></script>
+</body>
+</html>
